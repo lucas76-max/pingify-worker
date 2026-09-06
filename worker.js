@@ -2,6 +2,7 @@ const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type",
+  "Access-Control-Max-Age": "86400",
 };
 
 // ─── Server list ──────────────────────────────────────────────────────────────
@@ -294,9 +295,22 @@ function extractAverageMs(raw) {
 // ─── Main handler ─────────────────────────────────────────────────────────────
 
 export default {
-  async fetch(request) {
+  async fetch(request, env) {
     if (request.method === "OPTIONS") {
       return new Response(null, { headers: corsHeaders });
+    }
+
+    // ── Rate limiting: 60 requests / minute / IP ────────────────────────────
+    const clientIp =
+      request.headers.get("CF-Connecting-IP") ||
+      request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+      "unknown";
+    const { success } = await env.RATE_LIMITER.limit({ key: clientIp });
+    if (!success) {
+      return new Response(
+        "Rate limit exceeded: 60 requests per minute per IP",
+        { status: 429, headers: { ...corsHeaders, "Retry-After": "60" } }
+      );
     }
 
     const url = new URL(request.url);
