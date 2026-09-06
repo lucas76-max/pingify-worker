@@ -5,6 +5,54 @@ const corsHeaders = {
   "Access-Control-Max-Age": "86400",
 };
 
+// ─── Vultr looking glasses ─────────────────────────────────────────────────────
+// Each Vultr looking glass lives at https://<code>-ping.vultr.com/ajax.php,
+// where <code> encodes the location (e.g. wa-us → Seattle, scl-cl → Santiago).
+// The city/country below is derived automatically from that code.
+
+const VULTR_LOCATIONS = {
+  "hnd-jp":    { city: "Tokyo",       country: "Japan" },
+  "ams-nl":    { city: "Amsterdam",   country: "Netherlands" },
+  "blr-in":    { city: "Bangalore",   country: "India" },
+  "bom-in":    { city: "Mumbai",      country: "India" },
+  "del-in":    { city: "Delhi",       country: "India" },
+  "fl-us":     { city: "Miami",       country: "United States" },
+  "fra-de":    { city: "Frankfurt",   country: "Germany" },
+  "ga-us":     { city: "Atlanta",     country: "United States" },
+  "hon-hi-us": { city: "Honolulu",    country: "United States" },
+  "il-us":     { city: "Chicago",     country: "United States" },
+  "lax-ca-us": { city: "Los Angeles", country: "United States" },
+  "lon-gb":    { city: "London",      country: "United Kingdom" },
+  "mad-es":    { city: "Madrid",      country: "Spain" },
+  "mel-au":    { city: "Melbourne",   country: "Australia" },
+  "mex-mx":    { city: "Mexico City", country: "Mexico" },
+  "nj-us":     { city: "New Jersey",  country: "United States" },
+  "par-fr":    { city: "Paris",       country: "France" },
+  "sao-br":    { city: "São Paulo",   country: "Brazil" },
+  "sel-kor":   { city: "Seoul",       country: "South Korea" },
+  "sgp":       { city: "Singapore",   country: "Singapore" },
+  "sjo-ca-us": { city: "San Jose",    country: "United States" },
+  "sto-se":    { city: "Stockholm",   country: "Sweden" },
+  "syd-au":    { city: "Sydney",      country: "Australia" },
+  "tor-ca":    { city: "Toronto",     country: "Canada" },
+  "tx-us":     { city: "Dallas",      country: "United States" },
+  "wa-us":     { city: "Seattle",     country: "United States" },
+  "waw-pl":    { city: "Warsaw",      country: "Poland" },
+
+  // Mentioned by name even though they were not in the original 27-URL list
+  "scl-cl":    { city: "Santiago",    country: "Chile" },
+  "man-uk":    { city: "Manchester",  country: "United Kingdom" },
+};
+
+const VULTR_SERVERS = Object.entries(VULTR_LOCATIONS).map(([code, loc], i) => ({
+  id: 201 + i,
+  city: loc.city,
+  country: loc.country,
+  provider: "Vultr",
+  type: "vultr",
+  code,
+}));
+
 // ─── Server list ──────────────────────────────────────────────────────────────
 
 const SERVERS = [
@@ -148,6 +196,8 @@ const SERVERS = [
   { id: 137, city: "Buffalo",  country: "United States", provider: "AS20278",     type: "lg_ajax", lgUrl: "https://lg.buf1.as20278.net/ajax.php" },
   { id: 138, city: "Chicago",  country: "United States", provider: "AS20278",     type: "lg_ajax", lgUrl: "https://lg.chi1.as20278.net/ajax.php" },
   { id: 139, city: "Ashburn",  country: "United States", provider: "QuickPacket", type: "lg_ajax", lgUrl: "https://lg.iad.quickpacket.com/ajax.php" },
+
+  ...VULTR_SERVERS,
 ];
 
 // ─── DNS resolution ───────────────────────────────────────────────────────────
@@ -240,6 +290,11 @@ async function pingGcore(ip, location) {
 
 async function pingLgAjax(ip, lgUrl) {
   const r = await fetch(`${lgUrl}?cmd=ping&host=${ip}`);
+  return r.text();
+}
+
+async function pingVultr(ip, code) {
+  const r = await fetch(`https://${code}-ping.vultr.com/ajax.php?cmd=ping&host=${ip}`);
   return r.text();
 }
 
@@ -362,6 +417,7 @@ export default {
         case "seacom":               raw = await pingSeacom(ip, server.router);         break;
         case "gcore":                raw = await pingGcore(ip, server.location);        break;
         case "lg_ajax":              raw = await pingLgAjax(ip, server.lgUrl);          break;
+        case "vultr":                raw = await pingVultr(ip, server.code);            break;
         default:                     raw = "Server type not implemented";
       }
     } catch (e) {
