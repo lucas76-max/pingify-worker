@@ -45,7 +45,8 @@ const VULTR_LOCATIONS = {
 };
 
 const VULTR_SERVERS = Object.entries(VULTR_LOCATIONS).map(([code, loc], i) => ({
-  id: 201 + i,
+  // Follow on directly from the last server (id 139) so numbering stays contiguous
+  id: 140 + i,
   city: loc.city,
   country: loc.country,
   provider: "Vultr",
