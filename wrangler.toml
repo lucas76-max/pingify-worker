@@ -2,9 +2,20 @@ name = "pingify"
 main = "worker.js"
 compatibility_date = "2026-09-06"
 
+# Cloudflare only accepts 10 or 60 seconds per window, so 240 requests per
+# second is written as 2400 requests per 10 seconds.
 [[ratelimits]]
 name = "RATE_LIMITER"
 namespace_id = "1001"
 [ratelimits.simple]
-limit = 60
-period = 60
+limit = 2400
+period = 10
+
+# Health status of every server, written by the cron job and read by the list.
+[[kv_namespaces]]
+binding = "PINGIFY_STATUS"
+id = "654676485b3845b8b2aa606d532e986b"
+
+# Every 15 minutes: ping every server and save the result in KV.
+[triggers]
+crons = ["*/15 * * * *"]
