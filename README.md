@@ -26,8 +26,8 @@ It is one file of code (`worker.js`) with no build step and no dependency.
 
 ## Endpoints
 
-Base URL is your deployed Worker, for example
-`https://pingify.<your-subdomain>.workers.dev`. Every endpoint is a `GET` on `/`.
+The public instance runs at `https://pingify.creatif-france.workers.dev`.
+Every endpoint is a `GET` on `/`.
 
 | Request | What it does |
 | --- | --- |
@@ -64,26 +64,26 @@ servers returns `too_many_servers`: add a second filter or `limit`.
 Ping from one server:
 
 ```sh
-curl 'https://pingify.example.workers.dev/?server=26&url=example.com'
+curl 'https://pingify.creatif-france.workers.dev/?server=26&url=example.com'
 ```
 
 Ping from the GCore server in France and get the raw output:
 
 ```sh
-curl 'https://pingify.example.workers.dev/?providers=gcore&country=FR&url=example.com&raw=1'
+curl 'https://pingify.creatif-france.workers.dev/?providers=gcore&country=FR&url=example.com&raw=1'
 ```
 
 Traceroute from the first GÉANT router in France:
 
 ```sh
-curl 'https://pingify.example.workers.dev/?action=traceroute&providers=geant&country=FR&limit=1&url=example.com'
+curl 'https://pingify.creatif-france.workers.dev/?action=traceroute&providers=geant&country=FR&limit=1&url=example.com'
 ```
 
 List the servers as JSON (id, city, country, provider, ASN, IPv6, map point,
 live status):
 
 ```sh
-curl 'https://pingify.example.workers.dev/?action=list&format=json'
+curl 'https://pingify.creatif-france.workers.dev/?action=list&format=json'
 ```
 
 ## Responses
