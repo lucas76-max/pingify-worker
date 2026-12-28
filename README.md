@@ -162,25 +162,40 @@ ping.
 
 ## Health checks and the KV status
 
-A cron trigger runs every 15 minutes. Each run pings `1.1.1.1` from 45 servers,
-ten at a time, and writes the result to one KV value (`server_status`).
+A cron trigger runs every 15 minutes. Each run pings a slice of 20 servers, five
+at a time, against `1.1.1.1` and writes the result to one KV value
+(`server_status`).
 
 Cloudflare allows about 50 subrequests per cron run, so a run takes a slice and
-a cursor moves on: every server is checked about every two hours. A server that
-is not reached before the four-minute deadline keeps its previous status.
+a cursor moves on. A run stops starting new checks when it has used its
+subrequest budget or reached the four-minute deadline. A server that is not
+checked keeps its previous status.
 
-Two rules keep the list stable:
+These rules keep the list stable:
 
-- a 403, a 429, a provider limit or the subrequest limit is not a failure; the
-  server keeps its status;
-- a server goes down only after two failed checks in a row, and comes back on
+- **A temporary error is not a failure.** A timeout, a 403 or 429, a provider
+  limit (`queue is full`, `no result table`), a gateway error from the provider
+  edge (`error code: 523`), a refused test or the subrequest limit keep the
+  previous status. When a provider refuses the call, the other servers of that
+  provider are skipped for this run, so one limit cannot mark a whole group
+  down.
+- **Another target before a hard failure.** Some routers have no route to
+  `1.1.1.1`. When a looking glass answers but the target does not, the run tries
+  `8.8.8.8`, then `9.9.9.9`. A reply from one of them counts as up.
+- **One report for check-host.net.** A check-host report holds every node, so a
+  run starts at most three reports (one per target) for all its check-host
+  servers.
+- **A server goes down only after three hard failures in a row** (an error
+  from the looking glass, a 500 page, a removed location), and comes back on
   the first good check.
 
 The list reads this record first and uses the hard-coded table only when the KV
 record has no entry for a server. So a server that comes back appears as up
 without a new deploy. The JSON list shows `status_source` (`kv` or `builtin`)
 and `status_updated_at`. Each server has `up`, `checked_at` and, when down,
-`reason`.
+`reason`. A server that is known to be broken (for example a looking glass that
+returns HTTP 500) is marked down in the hard-coded table; it keeps its id and
+the list gives the reason.
 
 The text list also prints the time of the last health check.
 

@@ -510,6 +510,10 @@ const DOWN_BY_ID = {
   156: "ping page returns HTTP 500",
   162: "ping page returns HTTP 500",
   164: "ping page returns HTTP 500",
+  145: "ping page returns HTTP 500",
+  165: "ping page returns HTTP 500",
+  1039: "EDIS removed this location",
+  1040: "EDIS removed this location",
 };
 
 // The reason a server is down, or null when it works.
@@ -522,9 +526,16 @@ function downReason(server) {
 // record first, so a server that comes back shows up without a new deploy.
 
 const STATUS_KEY = "server_status";
-const HEALTH_TARGET = "1.1.1.1";
-const HEALTH_CONCURRENCY = 10;
-const HEALTH_BATCH = 45;
+
+// Public targets tried in order. Some routers have no route to 1.1.1.1 but
+// answer for 8.8.8.8 or 9.9.9.9, so one miss on the first target is not a fault.
+const HEALTH_TARGETS = ["1.1.1.1", "8.8.8.8", "9.9.9.9"];
+const HEALTH_TARGET = HEALTH_TARGETS[0];
+const HEALTH_CONCURRENCY = 5;
+const HEALTH_BATCH = 20;
+const HEALTH_DOWN_AFTER = 3;         // hard failures in a row before down
+const HEALTH_FALLBACK_MAX = 8;       // extra pings on other targets per run
+const HEALTH_SUBREQUEST_BUDGET = 30; // stop starting checks above this count
 const HEALTH_DEADLINE_MS = 240000;
 
 async function loadStatus(env) {
@@ -573,7 +584,11 @@ function fail(code, message, status) {
 
 // Single entry point for every upstream call: sets a User-Agent and a hard
 // timeout, so a slow or silent looking glass cannot hold the request open.
+// Counts the calls of the current cron run; reset at the start of each run.
+let upstreamCalls = 0;
+
 function upstream(url, init = {}) {
+  upstreamCalls++;
   const { timeoutMs = UPSTREAM_TIMEOUT_MS, ...rest } = init;
   return fetch(url, {
     ...rest,
@@ -729,7 +744,7 @@ function geantRequest(ip, routerHost) {
       command: "ping",
       arguments: { count: 5, size: null, timeout: null, interval: null, ip_version: "v4", target: ip },
     }),
-    timeoutMs: 15000,
+    timeoutMs: 30000,
   });
 }
 
@@ -988,11 +1003,27 @@ async function pingGlobalping(ip, magic) {
 }
 
 // check-host.net starts a world-wide report, then the report holds every node.
-async function pingCheckHost(ip, node) {
+// One report gives the time of every node that answers, usually within four
+// seconds; a few nodes never answer and stay at 0.
+async function startCheckhostReport(ip) {
   const started = await upstream(`https://api.check-host.cc/ping/${encodeURIComponent(ip)}`, { timeoutMs: 12000 });
   if (!started.ok) throw new Error(`check-host refused the test (${started.status})`);
-
   const { apiURL } = await started.json();
+  return apiURL;
+}
+
+async function checkhostData(ip) {
+  const apiURL = await startCheckhostReport(ip);
+  await new Promise(r => setTimeout(r, 4000));
+  const res = await upstream(apiURL, { timeoutMs: 10000 });
+  if (!res.ok) throw new Error(`check-host report failed (${res.status})`);
+  const report = await res.json();
+  return report?.data || {};
+}
+
+// One node, polled until it has a time or the deadline is over.
+async function pingCheckHost(ip, node) {
+  const apiURL = await startCheckhostReport(ip);
   const deadline = Date.now() + 20000;
 
   while (Date.now() < deadline) {
@@ -1005,8 +1036,9 @@ async function pingCheckHost(ip, node) {
     if (!check) continue;
 
     const ms = check.connectiontime;
-    if (!(ms > 0)) throw new Error(check.errortext || "check-host node got no reply");
-    return ms;
+    if (ms > 0) return ms;
+    if (check.errortext) throw new Error(`check-host node error: ${check.errortext}`);
+    // The check exists but has no time yet: keep polling until the deadline.
   }
 
   throw new Error("check-host did not finish in time");
@@ -1122,8 +1154,12 @@ function extractStats(raw) {
   }
 
   const loss = text.match(/([\d.]+)\s*%\s*packet\s*loss/i);
+  const rate = text.match(/success\s+rate\s+is\s+(\d+)\s+percent/i);
   if (loss) {
     stats.loss_pct = parseFloat(loss[1]);
+  } else if (rate) {
+    // Cisco style: "Success rate is 0 percent (0/5)".
+    stats.loss_pct = round2(Math.max(0, 100 - parseFloat(rate[1])));
   } else {
     const counts = text.match(/(\d+)\s+packets?\s+transmitted,\s*(\d+)\s+(?:packets\s+)?received/i);
     if (counts && Number(counts[1]) > 0) {
@@ -1213,10 +1249,15 @@ async function pingServer(server, ip, wantRaw = false) {
     rawText = toText(raw);
   }
 
+  // The provider edge answered with a gateway error, for example
+  // "error code: 523". The looking glass is unreachable, for now.
+  const edge = stats.avg_ms === null && rawText && rawText.trim().match(/^error code:\s*(\d+)/i);
+
   const result = {
     server: summarize(server),
     ...stats,
-    status: stats.avg_ms === null ? "parse_failed" : "ok",
+    status: edge ? "upstream_error" : stats.avg_ms === null ? "parse_failed" : "ok",
+    ...(edge ? { error: `upstream edge error ${edge[1]}` } : {}),
     duration_ms: Date.now() - started,
   };
   if (wantRaw && rawText) result.raw = rawText.slice(0, RAW_MAX_CHARS);
@@ -1252,18 +1293,47 @@ async function tracerouteServer(server, ip) {
 
 // ─── Health check (cron) ──────────────────────────────────────────────────────
 
-// A 403, a 429 or the subrequest limit means the provider or the platform
-// refused the call, not that the server is dead.
-const THROTTLE_RE = /\((403|429)\)|busy|queue is full|too many requests|rate limit|too many subrequests/i;
+// Errors that do not mean the server is dead. A check with one of these errors
+// keeps the previous status.
+//
+// Provider limit: the provider or the platform refused the call for now (rate
+// limit, busy, empty answer, subrequest limit). The rest of that provider is
+// skipped for this run, so one limit cannot mark a whole group down.
+const PROVIDER_LIMIT_RE = /\((403|429)\)|busy|queue is full|too many requests|rate limit|too many subrequests|no result table|refused the test|token not found|upstream edge error/i;
 
-// Ping a slice of the servers, ten at a time, then save the result as one KV
-// value. A server that is not reached before the deadline keeps its previous
-// status. A server goes down only after two failed checks in a row.
+// Slow answer or unfinished report: only this server is set aside.
+const TIMEOUT_RE = /aborted due to timeout|timed out|did not finish in time/i;
+
+function limitsProvider(result) {
+  return PROVIDER_LIMIT_RE.test(result.error || "");
+}
+
+function isTransient(result) {
+  return result.status === "timeout" || limitsProvider(result) || TIMEOUT_RE.test(result.error || "");
+}
+
+// The looking glass answered but the target did not reply (a router with no
+// route to 1.1.1.1, or a check-host node that ignores it).
+function noTargetReply(result) {
+  return (
+    (result.status === "parse_failed" && result.loss_pct === 100) ||
+    /node got no reply/i.test(result.error || "")
+  );
+}
+
+// Ping a slice of the servers, a few at a time, then save the result as one KV
+// value. A server goes down only after HEALTH_DOWN_AFTER hard failures in a
+// row, and comes back on the first good check. A timeout, a provider limit or
+// an empty answer keeps the previous status.
 async function runHealthCheck(env) {
   const started = Date.now();
   const saved = await loadStatus(env);
   const previous = saved?.servers || {};
   const fresh = {};
+  const quietProviders = new Set();
+  let fallbacksLeft = HEALTH_FALLBACK_MAX;
+
+  upstreamCalls = 0;
 
   // Cloudflare allows about 50 subrequests per cron run, so one run checks one
   // slice. The cursor moves on, and every server is checked in turn.
@@ -1273,27 +1343,111 @@ async function runHealthCheck(env) {
     slice.push(SERVERS[(start + i) % SERVERS.length]);
   }
 
+  // Saved state first, hard-coded table second.
+  function currentState(server) {
+    const prev = previous[server.id];
+    if (prev && typeof prev.up === "boolean") return prev;
+    const reason = downReason(server);
+    return { up: reason === null, fails: 0, ...(reason ? { error: reason } : {}) };
+  }
+
+  // check-host.net: one report per target gives every node, so a run starts at
+  // most three reports for all its check-host servers.
+  const checkhostReports = new Map();
+  function checkhostEntry(target) {
+    if (!checkhostReports.has(target)) {
+      checkhostReports.set(
+        target,
+        checkhostData(target).then(
+          data => ({ data }),
+          error => ({ error })
+        )
+      );
+    }
+    return checkhostReports.get(target);
+  }
+
+  async function checkCheckhost(server) {
+    const at = Date.now();
+    let lastError = "check-host node got no reply";
+
+    for (const target of HEALTH_TARGETS) {
+      const entry = await checkhostEntry(target);
+      if (entry.error) {
+        lastError = entry.error.message;
+        if (limitsProvider({ error: lastError })) break;
+        continue;
+      }
+
+      const check = entry.data?.[server.node]?.checks?.[0];
+      const ms = check?.connectiontime;
+      if (ms > 0) {
+        return {
+          server: summarize(server),
+          avg_ms: ms,
+          min_ms: null,
+          max_ms: null,
+          loss_pct: 0,
+          status: "ok",
+          duration_ms: Date.now() - at,
+        };
+      }
+      lastError = check?.errortext ? `check-host node error: ${check.errortext}` : "check-host node got no reply";
+    }
+
+    return {
+      server: summarize(server),
+      avg_ms: null,
+      min_ms: null,
+      max_ms: null,
+      loss_pct: null,
+      status: "upstream_error",
+      error: lastError,
+      duration_ms: Date.now() - at,
+    };
+  }
+
+  // One ping, then other targets when the looking glass answered but the
+  // target did not. A reply from one of them counts as up.
+  async function checkServer(server) {
+    if (server.type === "checkhost") return checkCheckhost(server);
+
+    const first = await pingServer(server, HEALTH_TARGETS[0]);
+    if (!noTargetReply(first)) return first;
+
+    for (const target of HEALTH_TARGETS.slice(1)) {
+      if (fallbacksLeft <= 0) break;
+      fallbacksLeft--;
+      const alt = await pingServer(server, target);
+      if (alt.status === "ok") return alt;
+      if (!noTargetReply(alt)) return alt;
+    }
+    return first;
+  }
+
   let next = 0;
 
   async function worker() {
     while (next < slice.length) {
       if (Date.now() - started > HEALTH_DEADLINE_MS) return;
+      if (upstreamCalls > HEALTH_SUBREQUEST_BUDGET) return;
 
       const server = slice[next++];
-      const result = await pingServer(server, HEALTH_TARGET);
+      if (quietProviders.has(server.provider)) continue;
+
+      const result = await checkServer(server);
       const checked_at = new Date().toISOString();
-      const prev = previous[server.id];
-      const base = typeof prev?.up === "boolean" ? prev.up : downReason(server) === null;
+      const prev = currentState(server);
 
       if (result.status === "ok") {
         fresh[server.id] = { up: true, fails: 0, avg_ms: result.avg_ms, checked_at };
-      } else if (THROTTLE_RE.test(result.error || "")) {
-        // Keep what we had: the provider refused the call, for now.
-        if (prev) fresh[server.id] = { ...prev, checked_at };
+      } else if (isTransient(result)) {
+        if (limitsProvider(result)) quietProviders.add(server.provider);
+        fresh[server.id] = { ...prev, checked_at, last_error: result.error || result.status };
       } else {
-        const fails = (prev?.fails || 0) + 1;
+        const fails = (prev.fails || 0) + 1;
         fresh[server.id] = {
-          up: fails >= 2 ? false : base,
+          up: fails < HEALTH_DOWN_AFTER ? prev.up : false,
           fails,
           error: result.error || result.status,
           checked_at,
