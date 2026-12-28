@@ -1,0 +1,17 @@
+# Local Wrangler state and build output
+.wrangler/
+dist/
+
+# Local secrets and environment files
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+
+# Dependencies
+node_modules/
+
+# Editor and OS files
+.DS_Store
+.idea/
+.vscode/
