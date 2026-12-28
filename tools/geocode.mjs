@@ -78,6 +78,8 @@ const OVERRIDES = {
   "Hague|Netherlands": { lat: 52.077, lon: 4.305, cc: "NL" },
   "Agios Athanasios|Cyprus": { lat: 34.72, lon: 33.05, cc: "CY" },
   "Lampung Timur|Indonesia": { lat: -4.95, lon: 105.45, cc: "ID" },
+  "Mt Prospect|United States": { lat: 42.0664, lon: -87.9375, cc: "US" },
+  "San Juan|Puerto Rico": { lat: 18.4655, lon: -66.1057, cc: "PR" },
 };
 for (const [pair, o] of Object.entries(OVERRIDES)) {
   cities[pair] = [o.lat, o.lon];

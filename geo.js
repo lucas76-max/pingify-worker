@@ -2,9 +2,21 @@
 // CITY_GEO: "City|Country" -> [latitude, longitude] from the Open-Meteo
 // geocoding API. COUNTRY_CENTROIDS is the fallback for a city with no match.
 export const CITY_GEO = {
+  "Aberdeen|United Kingdom": [
+    57.14369,
+    -2.09814
+  ],
+  "Abu Dhabi|United Arab Emirates": [
+    24.45118,
+    54.39696
+  ],
   "Accra|Ghana": [
     5.55602,
     -0.1969
+  ],
+  "Acuña|Mexico": [
+    29.32322,
+    -100.95217
   ],
   "Adelaide|Australia": [
     -34.92866,
@@ -14,6 +26,10 @@ export const CITY_GEO = {
     34.72,
     33.05
   ],
+  "Aguascalientes|Mexico": [
+    21.88262,
+    -102.2843
+  ],
   "Aktau|Kazakhstan": [
     43.66105,
     51.17392
@@ -21,6 +37,10 @@ export const CITY_GEO = {
   "Albuquerque|United States": [
     35.08449,
     -106.65114
+  ],
+  "Alegrete|Brazil": [
+    -29.78306,
+    -55.79194
   ],
   "Allentown|United States": [
     40.60843,
@@ -30,13 +50,29 @@ export const CITY_GEO = {
     43.25249,
     76.9115
   ],
+  "Almenara|Brazil": [
+    -16.18361,
+    -40.69444
+  ],
+  "Ampére|Brazil": [
+    -25.915,
+    -53.47278
+  ],
   "Amsterdam|Netherlands": [
+    52.37403,
+    4.88969
+  ],
+  "Amsterdam|The Netherlands": [
     52.37403,
     4.88969
   ],
   "Arlington Heights|United States": [
     42.08836,
     -87.98063
+  ],
+  "Aschheim|Germany": [
+    48.17112,
+    11.71675
   ],
   "Ashburn|United States": [
     31.70601,
@@ -65,6 +101,10 @@ export const CITY_GEO = {
   "Auckland|New Zealand": [
     -36.84853,
     174.76349
+  ],
+  "Austin|United States": [
+    30.26715,
+    -97.74306
   ],
   "Bacau|Romania": [
     46.56718,
@@ -98,6 +138,10 @@ export const CITY_GEO = {
     -12.15278,
     -44.99
   ],
+  "Barueri|Brazil": [
+    -23.51056,
+    -46.87611
+  ],
   "Beauharnois|Canada": [
     45.31341,
     -73.8725
@@ -106,9 +150,17 @@ export const CITY_GEO = {
     -1.45583,
     -48.50444
   ],
+  "Belfast|United Kingdom": [
+    54.59682,
+    -5.92541
+  ],
   "Belgrade|Serbia": [
     44.80401,
     20.46513
+  ],
+  "Belle Plaine|United States": [
+    44.62274,
+    -93.76857
   ],
   "Belo Horizonte|Brazil": [
     -19.92083,
@@ -130,6 +182,10 @@ export const CITY_GEO = {
     43.26271,
     -2.92528
   ],
+  "Billings|United States": [
+    45.78329,
+    -108.50069
+  ],
   "Birmingham|United Kingdom": [
     52.48142,
     -1.89983
@@ -146,9 +202,17 @@ export const CITY_GEO = {
     4.60971,
     -74.08175
   ],
+  "Boise|United States": [
+    43.6135,
+    -116.20345
+  ],
   "Bologna|Italy": [
     44.49381,
     11.33875
+  ],
+  "Bom Jesus da Lapa|Brazil": [
+    -13.255,
+    -43.41806
   ],
   "Boston|United States": [
     42.35843,
@@ -158,11 +222,19 @@ export const CITY_GEO = {
     50.31911,
     30.29728
   ],
+  "Bradford|United Kingdom": [
+    53.79391,
+    -1.75206
+  ],
   "Brandon|Canada": [
     49.84692,
     -99.95306
   ],
   "Brasilia|Brazil": [
+    -15.77972,
+    -47.92972
+  ],
+  "Brasília|Brazil": [
     -15.77972,
     -47.92972
   ],
@@ -173,6 +245,10 @@ export const CITY_GEO = {
   "Brisbane|Australia": [
     -27.46794,
     153.02809
+  ],
+  "Bristol|United Kingdom": [
+    51.45523,
+    -2.59665
   ],
   "Brno|Czech Republic": [
     49.19522,
@@ -218,13 +294,41 @@ export const CITY_GEO = {
     51.05011,
     -114.08529
   ],
+  "Camaçari|Brazil": [
+    -12.6975,
+    -38.32417
+  ],
+  "Campina Grande|Brazil": [
+    -7.23056,
+    -35.88111
+  ],
   "Canguçu|Brazil": [
     -31.395,
     -52.67556
   ],
+  "Canton|United States": [
+    40.79895,
+    -81.37845
+  ],
   "Cape Town|South Africa": [
     -33.92584,
     18.42322
+  ],
+  "Capim Grosso|Brazil": [
+    -11.38111,
+    -40.01278
+  ],
+  "Carrollton|United States": [
+    32.95373,
+    -96.89028
+  ],
+  "Castanhal|Brazil": [
+    -1.29389,
+    -47.92639
+  ],
+  "Caxias do Sul|Brazil": [
+    -29.16806,
+    -51.17944
   ],
   "Charlotte|United States": [
     35.22709,
@@ -250,9 +354,21 @@ export const CITY_GEO = {
     47.00902,
     28.85938
   ],
+  "Cincinnati|United States": [
+    39.12711,
+    -84.51439
+  ],
+  "Columbus|United States": [
+    39.96118,
+    -82.99879
+  ],
   "Como|Italy": [
     45.80819,
     9.0832
+  ],
+  "Concórdia|Brazil": [
+    -27.23417,
+    -52.02778
   ],
   "Copenhagen|Denmark": [
     55.67594,
@@ -261,6 +377,10 @@ export const CITY_GEO = {
   "Cork|Ireland": [
     51.89797,
     -8.47061
+  ],
+  "Cotia|Brazil": [
+    -23.60389,
+    -46.91917
   ],
   "Coventry|United Kingdom": [
     52.40656,
@@ -302,6 +422,10 @@ export const CITY_GEO = {
     28.65195,
     77.23149
   ],
+  "Denpasar|Indonesia": [
+    -8.65,
+    115.21667
+  ],
   "Denver|United States": [
     39.73915,
     -104.9847
@@ -309,6 +433,10 @@ export const CITY_GEO = {
   "Detroit|United States": [
     42.33143,
     -83.04575
+  ],
+  "Dhaka|Bangladesh": [
+    23.7104,
+    90.40744
   ],
   "Dnipro|Ukraine": [
     48.46664,
@@ -334,6 +462,10 @@ export const CITY_GEO = {
     53.33306,
     -6.24889
   ],
+  "Dundee|United Kingdom": [
+    56.46913,
+    -2.97489
+  ],
   "Durban|South Africa": [
     -29.8579,
     31.0292
@@ -341,6 +473,14 @@ export const CITY_GEO = {
   "Dusseldorf|Germany": [
     51.22319,
     6.77927
+  ],
+  "Düsseldorf|Germany": [
+    51.22319,
+    6.77927
+  ],
+  "Edinburgh|United Kingdom": [
+    55.95206,
+    -3.19648
   ],
   "Edison|United States": [
     40.51872,
@@ -354,9 +494,25 @@ export const CITY_GEO = {
     42.00392,
     -87.97035
   ],
+  "Enschede|Netherlands": [
+    52.21833,
+    6.89583
+  ],
+  "Enschede|The Netherlands": [
+    52.21833,
+    6.89583
+  ],
   "Erith|United Kingdom": [
     51.48315,
     0.17484
+  ],
+  "Escazú|Costa Rica": [
+    9.91887,
+    -84.13989
+  ],
+  "Eunápolis|Brazil": [
+    -16.3775,
+    -39.58028
   ],
   "Eygelshoven|Netherlands": [
     50.89394,
@@ -366,9 +522,17 @@ export const CITY_GEO = {
     22.49487,
     114.13949
   ],
+  "Feira de Santana|Brazil": [
+    -12.26667,
+    -38.96667
+  ],
   "Ferrara|Italy": [
     44.83804,
     11.62057
+  ],
+  "Florence|Italy": [
+    43.77925,
+    11.24626
   ],
   "Floriano|Brazil": [
     -27.59667,
@@ -377,6 +541,10 @@ export const CITY_GEO = {
   "Fortaleza|Brazil": [
     -3.71722,
     -38.54306
+  ],
+  "Francisco Beltrão|Brazil": [
+    -26.08111,
+    -53.055
   ],
   "Frankfurt (Karlstein)|Germany": [
     50.11552,
@@ -394,7 +562,15 @@ export const CITY_GEO = {
     33.6,
     130.41667
   ],
+  "Garden City|United States": [
+    37.97169,
+    -100.87266
+  ],
   "Gdansk|Poland": [
+    54.35227,
+    18.64912
+  ],
+  "Gdańsk|Poland": [
     54.35227,
     18.64912
   ],
@@ -410,9 +586,17 @@ export const CITY_GEO = {
     46.42082,
     6.2701
   ],
+  "Glasgow|United Kingdom": [
+    55.86515,
+    -4.25763
+  ],
   "Glostrup|Denmark": [
     55.6666,
     12.40377
+  ],
+  "Gna|Chad": [
+    8.7516,
+    15.1865
   ],
   "Goiania|Brazil": [
     -16.67861,
@@ -433,6 +617,26 @@ export const CITY_GEO = {
   "Graz|Austria": [
     47.06733,
     15.44197
+  ],
+  "Greenville|United States": [
+    35.61266,
+    -77.36635
+  ],
+  "Guadalajara|Mexico": [
+    20.67738,
+    -103.34749
+  ],
+  "Guaíra|Brazil": [
+    -20.31833,
+    -48.31056
+  ],
+  "Guarapuava|Brazil": [
+    -25.39048,
+    -51.46541
+  ],
+  "Guarulhos|Brazil": [
+    -23.46278,
+    -46.53333
   ],
   "Guayaquil|Ecuador": [
     -2.19616,
@@ -490,6 +694,14 @@ export const CITY_GEO = {
     29.76328,
     -95.36327
   ],
+  "Huddersfield|United Kingdom": [
+    53.64904,
+    -1.78416
+  ],
+  "Hull|United Kingdom": [
+    53.7446,
+    -0.33525
+  ],
   "Hünenberg|Switzerland": [
     47.17536,
     8.42497
@@ -518,13 +730,29 @@ export const CITY_GEO = {
     -26.13955,
     28.20934
   ],
+  "Istanbul|Republic of Türkiye": [
+    41.01384,
+    28.94966
+  ],
   "Istanbul|Turkey": [
     41.01384,
     28.94966
   ],
+  "Itabaiana|Brazil": [
+    -10.685,
+    -37.42528
+  ],
   "Itagi|Brazil": [
     -14.16278,
     -40.00611
+  ],
+  "Itajaí|Brazil": [
+    -26.90778,
+    -48.66194
+  ],
+  "Itapecuru Mirim|Brazil": [
+    -3.3925,
+    -44.35861
   ],
   "Jacksonville|United States": [
     30.33218,
@@ -558,6 +786,10 @@ export const CITY_GEO = {
     54.90156,
     23.90909
   ],
+  "Khabarovsk|Russia": [
+    48.46204,
+    135.0971
+  ],
   "Kharkiv|Ukraine": [
     49.98177,
     36.25475
@@ -574,6 +806,18 @@ export const CITY_GEO = {
     22.56263,
     88.36304
   ],
+  "Koronadal|Philippines": [
+    6.50306,
+    124.84694
+  ],
+  "Koropi|Greece": [
+    37.89886,
+    23.87181
+  ],
+  "Krasnoyarsk|Russia": [
+    56.03742,
+    92.93136
+  ],
   "Kuching|Malaysia": [
     1.55,
     110.33333
@@ -586,9 +830,21 @@ export const CITY_GEO = {
     50.45466,
     30.5238
   ],
+  "Lages|Brazil": [
+    -27.81611,
+    -50.32611
+  ],
   "Lagos|Nigeria": [
     6.45407,
     3.39467
+  ],
+  "Lajeado|Brazil": [
+    -23.53361,
+    -46.40866
+  ],
+  "Lajedo|Brazil": [
+    -8.66361,
+    -36.32
   ],
   "Lampung Timur|Indonesia": [
     -4.95,
@@ -610,6 +866,10 @@ export const CITY_GEO = {
     36.17497,
     -115.13722
   ],
+  "Leeds|United Kingdom": [
+    53.79648,
+    -1.54785
+  ],
   "Lelystad|Netherlands": [
     52.50833,
     5.475
@@ -617,6 +877,10 @@ export const CITY_GEO = {
   "Lenoir|United States": [
     35.91402,
     -81.53898
+  ],
+  "Leuven|Belgium": [
+    50.87959,
+    4.70093
   ],
   "Liberty Lake|United States": [
     47.67591,
@@ -666,13 +930,29 @@ export const CITY_GEO = {
     34.05223,
     -118.24368
   ],
+  "Lowestoft|United Kingdom": [
+    52.47523,
+    1.75167
+  ],
   "Luanda|Angola": [
     -8.83682,
     13.23432
   ],
+  "Lutsk|Ukraine": [
+    50.75784,
+    25.35024
+  ],
   "Luxembourg|Luxembourg": [
     49.75,
     6.16667
+  ],
+  "Lviv|Ukraine": [
+    49.83826,
+    24.02324
+  ],
+  "Macapá|Brazil": [
+    0.03889,
+    -51.06639
   ],
   "Madison|United States": [
     43.07305,
@@ -690,9 +970,17 @@ export const CITY_GEO = {
     38.75095,
     -77.47527
   ],
+  "Manaus|Brazil": [
+    -3.10194,
+    -60.025
+  ],
   "Manchester|United Kingdom": [
     53.48095,
     -2.23743
+  ],
+  "Manchester|United States": [
+    42.99564,
+    -71.45479
   ],
   "Mangalagiri|India": [
     16.43083,
@@ -706,9 +994,21 @@ export const CITY_GEO = {
     -25.96553,
     32.58322
   ],
+  "Maribor|Slovenia": [
+    46.55583,
+    15.64593
+  ],
+  "Maringá|Brazil": [
+    -23.42528,
+    -51.93861
+  ],
   "Marseille|France": [
     43.29695,
     5.38107
+  ],
+  "McAllen|United States": [
+    26.20341,
+    -98.23001
   ],
   "Melbourne|Australia": [
     -37.814,
@@ -726,13 +1026,33 @@ export const CITY_GEO = {
     25.77427,
     -80.19366
   ],
+  "Middlesbrough|United Kingdom": [
+    54.57623,
+    -1.23483
+  ],
   "Milan|Italy": [
     45.46427,
     9.18951
   ],
+  "Minneapolis|United States": [
+    44.97997,
+    -93.26384
+  ],
+  "Missoula|United States": [
+    46.87215,
+    -113.994
+  ],
   "Mombasa|Kenya": [
     -4.05466,
     39.66359
+  ],
+  "Moncton|Canada": [
+    46.09454,
+    -64.7965
+  ],
+  "Montgomery|United States": [
+    32.36681,
+    -86.29997
   ],
   "Monticello|United States": [
     33.629,
@@ -751,8 +1071,8 @@ export const CITY_GEO = {
     37.61781
   ],
   "Mt Prospect|United States": [
-    18.06667,
-    -77.58333
+    42.0664,
+    -87.9375
   ],
   "Mtunzini|South Africa": [
     -28.95657,
@@ -774,6 +1094,14 @@ export const CITY_GEO = {
     40.85216,
     14.26811
   ],
+  "Nashville|United States": [
+    36.16589,
+    -86.78444
+  ],
+  "Natal|Brazil": [
+    -5.795,
+    -35.20944
+  ],
   "Navi Mumbai|India": [
     19.03681,
     73.01582
@@ -793,6 +1121,10 @@ export const CITY_GEO = {
   "New York|United States": [
     40.71427,
     -74.00597
+  ],
+  "Newcastle upon Tyne|United Kingdom": [
+    54.97328,
+    -1.61396
   ],
   "Nicosia|Cyprus": [
     35.17284,
@@ -814,6 +1146,10 @@ export const CITY_GEO = {
     -22.27407,
     166.44884
   ],
+  "Nova Prata|Brazil": [
+    -28.78389,
+    -51.61
+  ],
   "Novi Travnik|Bosnia and Herzegovina": [
     44.17133,
     17.65816
@@ -830,33 +1166,81 @@ export const CITY_GEO = {
     41.83281,
     -87.92895
   ],
+  "Odesa|Ukraine": [
+    46.48572,
+    30.74383
+  ],
   "Offenbach|Germany": [
     50.10061,
     8.76647
+  ],
+  "Olinda|Brazil": [
+    -8.00889,
+    -34.85528
+  ],
+  "Omaha|United States": [
+    41.25626,
+    -95.94043
   ],
   "Osaka|Japan": [
     34.69379,
     135.50107
   ],
+  "Osasco|Brazil": [
+    -23.5325,
+    -46.79167
+  ],
   "Oslo|Norway": [
     59.91273,
     10.74609
+  ],
+  "Osório|Brazil": [
+    -29.88667,
+    -50.26972
   ],
   "Oude Meer|Netherlands": [
     52.28833,
     4.78611
   ],
+  "Oxford|United Kingdom": [
+    51.75222,
+    -1.25596
+  ],
   "Ozarow Mazowiecki|Poland": [
     52.21039,
     20.79716
+  ],
+  "Paducah|United States": [
+    37.08339,
+    -88.60005
   ],
   "Palermo|Italy": [
     38.1166,
     13.3636
   ],
+  "Palmas|Brazil": [
+    -10.16745,
+    -48.32766
+  ],
+  "Palo Alto|United States": [
+    37.44188,
+    -122.14302
+  ],
+  "Panama|Panama": [
+    9,
+    -80
+  ],
   "Paris|France": [
     48.85341,
     2.3488
+  ],
+  "Passo Fundo|Brazil": [
+    -28.26278,
+    -52.40667
+  ],
+  "Pelotas|Brazil": [
+    -31.76997,
+    -52.34101
   ],
   "Perth|Australia": [
     -31.95224,
@@ -865,6 +1249,10 @@ export const CITY_GEO = {
   "Petah Tikva|Israel": [
     32.0888,
     34.88666
+  ],
+  "Peterborough|United Kingdom": [
+    52.57364,
+    -0.24777
   ],
   "Philadelphia|United States": [
     39.95238,
@@ -878,6 +1266,34 @@ export const CITY_GEO = {
     -7.07694,
     -41.46694
   ],
+  "Piedras Negras|Mexico": [
+    28.70007,
+    -100.52353
+  ],
+  "Piscataway|United States": [
+    40.49927,
+    -74.39904
+  ],
+  "Pittsburgh|United States": [
+    40.44062,
+    -79.99589
+  ],
+  "Podgorica|Montenegro": [
+    42.44124,
+    19.26309
+  ],
+  "Ponta Grossa|Brazil": [
+    -25.095,
+    -50.16194
+  ],
+  "Portland|United States": [
+    45.52345,
+    -122.67621
+  ],
+  "Porto Alegre|Brazil": [
+    -30.03283,
+    -51.23019
+  ],
   "Porto|Portugal": [
     41.1485,
     -8.61097
@@ -890,6 +1306,14 @@ export const CITY_GEO = {
     50.08804,
     14.42076
   ],
+  "Preston|United Kingdom": [
+    53.76282,
+    -2.70452
+  ],
+  "Puebla|Mexico": [
+    19.04778,
+    -98.20723
+  ],
   "Pune|India": [
     18.51957,
     73.85535
@@ -898,9 +1322,25 @@ export const CITY_GEO = {
     20.58806,
     -100.38806
   ],
+  "Quito|Ecuador": [
+    -0.22985,
+    -78.52495
+  ],
+  "Rapid City|United States": [
+    44.08054,
+    -103.23101
+  ],
+  "Reading|United Kingdom": [
+    51.45625,
+    -0.97113
+  ],
   "Redditch|United Kingdom": [
     52.3065,
     -1.94569
+  ],
+  "Redondo Beach|United States": [
+    33.84918,
+    -118.38841
   ],
   "Reston|United States": [
     38.96872,
@@ -909,6 +1349,10 @@ export const CITY_GEO = {
   "Reykjavik|Iceland": [
     64.13548,
     -21.89541
+  ],
+  "Reynosa|Mexico": [
+    26.08005,
+    -98.28456
   ],
   "Riga|Latvia": [
     56.946,
@@ -934,6 +1378,10 @@ export const CITY_GEO = {
     32.09547,
     34.95444
   ],
+  "Rostov-on-Don|Russia": [
+    47.21997,
+    39.70769
+  ],
   "Rotterdam|Netherlands": [
     51.9225,
     4.47917
@@ -958,9 +1406,17 @@ export const CITY_GEO = {
     40.76078,
     -111.89105
   ],
+  "Saltillo|Mexico": [
+    25.42595,
+    -100.97963
+  ],
   "Salvador|Brazil": [
     -12.97563,
     -38.49096
+  ],
+  "Samara|Russia": [
+    53.20767,
+    50.13553
   ],
   "Sambro Creek|Canada": [
     44.46743,
@@ -973,6 +1429,10 @@ export const CITY_GEO = {
   "San Jose|United States": [
     37.33939,
     -121.89496
+  ],
+  "San Juan|Puerto Rico": [
+    18.4655,
+    -66.1057
   ],
   "San Marcos|United States": [
     29.88327,
@@ -989,6 +1449,14 @@ export const CITY_GEO = {
   "Santa Clara|United States": [
     37.35411,
     -121.95524
+  ],
+  "Santa Maria|Brazil": [
+    -29.68417,
+    -53.80694
+  ],
+  "Santarém|Brazil": [
+    -2.44306,
+    -54.70833
   ],
   "Santiago de Querétaro|Mexico": [
     20.58806,
@@ -1009,6 +1477,10 @@ export const CITY_GEO = {
   "São Paulo|Brazil": [
     -23.5475,
     -46.63611
+  ],
+  "Saskatoon|Canada": [
+    52.13238,
+    -106.66892
   ],
   "Schiphol-Rijk|Netherlands": [
     52.28446,
@@ -1034,9 +1506,17 @@ export const CITY_GEO = {
     37.38283,
     -5.97317
   ],
+  "Sheffield|United Kingdom": [
+    53.38297,
+    -1.4659
+  ],
   "Singapore|Singapore": [
     1.28967,
     103.85007
+  ],
+  "Sioux Falls|United States": [
+    43.54369,
+    -96.72796
   ],
   "Siruseri|India": [
     12.83467,
@@ -1058,6 +1538,10 @@ export const CITY_GEO = {
     42.47337,
     -83.22187
   ],
+  "Spokane|United States": [
+    47.65966,
+    -117.42908
+  ],
   "Spring|United States": [
     37.21533,
     -93.29824
@@ -1070,6 +1554,10 @@ export const CITY_GEO = {
     40.56233,
     -74.13986
   ],
+  "Stirling|United Kingdom": [
+    56.11903,
+    -3.93682
+  ],
   "Stockholm (Interxion)|Sweden": [
     59.32938,
     18.06871
@@ -1077,6 +1565,10 @@ export const CITY_GEO = {
   "Stockholm|Sweden": [
     59.32938,
     18.06871
+  ],
+  "Stoke-on-Trent|United Kingdom": [
+    53.00415,
+    -2.18538
   ],
   "Strasbourg|France": [
     48.58392,
@@ -1090,9 +1582,17 @@ export const CITY_GEO = {
     -33.86785,
     151.20732
   ],
+  "Taichung|Taiwan": [
+    24.1469,
+    120.6839
+  ],
   "Taipei|Taiwan": [
     25.05306,
     121.52639
+  ],
+  "Tällberg|Sweden": [
+    60.81667,
+    15
   ],
   "Tallinn|Estonia": [
     59.43696,
@@ -1126,6 +1626,18 @@ export const CITY_GEO = {
     40.64072,
     22.93493
   ],
+  "Tianguá|Brazil": [
+    -3.73222,
+    -40.99167
+  ],
+  "Tijuana|Mexico": [
+    32.5027,
+    -117.00371
+  ],
+  "Timbó|Brazil": [
+    -26.82333,
+    -49.27167
+  ],
   "Tirana|Albania": [
     41.32744,
     19.81866
@@ -1134,13 +1646,29 @@ export const CITY_GEO = {
     35.6895,
     139.69171
   ],
+  "Toluca|Mexico": [
+    19.28786,
+    -99.65324
+  ],
   "Toronto|Canada": [
     43.65333,
     -79.38389
   ],
+  "Torreón|Mexico": [
+    25.54389,
+    -103.41898
+  ],
+  "Tulungagung|Indonesia": [
+    -8.0657,
+    111.9025
+  ],
   "Tupãssi|Brazil": [
     -24.58778,
     -53.51167
+  ],
+  "Tuscaloosa|United States": [
+    33.20984,
+    -87.56917
   ],
   "Tuusula|Finland": [
     60.40368,
@@ -1150,9 +1678,17 @@ export const CITY_GEO = {
     -39.81422,
     -73.24589
   ],
+  "Valencia|Spain": [
+    39.47391,
+    -0.37966
+  ],
   "Vancouver|Canada": [
     49.24966,
     -123.11934
+  ],
+  "Vélizy-Villacoublay|France": [
+    48.78198,
+    2.19395
   ],
   "Vienna (Interxion)|Austria": [
     48.20849,
@@ -1178,9 +1714,17 @@ export const CITY_GEO = {
     -33.02457,
     -71.55183
   ],
+  "Vitória da Conquista|Brazil": [
+    -14.86611,
+    -40.83944
+  ],
   "Vitry-sur-Seine|France": [
     48.78716,
     2.40332
+  ],
+  "Vladivostok|Russia": [
+    43.10562,
+    131.87354
   ],
   "Warrenton|United States": [
     38.71345,
@@ -1226,9 +1770,17 @@ export const CITY_GEO = {
     52.59278,
     21.4584
   ],
+  "Yekaterinburg|Russia": [
+    56.85733,
+    60.61529
+  ],
   "Yerevan|Armenia": [
     40.17765,
     44.5126
+  ],
+  "York|United Kingdom": [
+    53.95763,
+    -1.08271
   ],
   "Zagreb|Croatia": [
     45.81444,
@@ -1249,6 +1801,10 @@ export const CITY_GEO = {
   "Zürich|Switzerland": [
     47.36667,
     8.55
+  ],
+  "Zwolle|Netherlands": [
+    52.5125,
+    6.09444
   ]
 };
 
@@ -1260,14 +1816,17 @@ export const COUNTRY_CODES = {
   "Australia": "AU",
   "Austria": "AT",
   "Azerbaijan": "AZ",
+  "Bangladesh": "BD",
   "Belgium": "BE",
   "Bosnia and Herzegovina": "BA",
   "Brazil": "BR",
   "Bulgaria": "BG",
   "Canada": "CA",
+  "Chad": "TD",
   "Chile": "CL",
   "China": "CN",
   "Colombia": "CO",
+  "Costa Rica": "CR",
   "Croatia": "HR",
   "Cyprus": "CY",
   "Czech Republic": "CZ",
@@ -1298,6 +1857,7 @@ export const COUNTRY_CODES = {
   "Malaysia": "MY",
   "Mexico": "MX",
   "Moldova": "MD",
+  "Montenegro": "ME",
   "Mozambique": "MZ",
   "Netherlands": "NL",
   "New Caledonia": "NC",
@@ -1305,12 +1865,15 @@ export const COUNTRY_CODES = {
   "Nigeria": "NG",
   "North Macedonia": "MK",
   "Norway": "NO",
+  "Panama": "PA",
   "Peru": "PE",
   "Philippines": "PH",
   "Poland": "PL",
   "Portugal": "PT",
+  "Puerto Rico": "PR",
   "Republic of Korea": "KR",
   "Republic of Moldova": "MD",
+  "Republic of Türkiye": "TR",
   "Romania": "RO",
   "Russia": "RU",
   "Saudi Arabia": "SA",
@@ -1326,12 +1889,13 @@ export const COUNTRY_CODES = {
   "Taiwan": "TW",
   "Tanzania": "TZ",
   "Thailand": "TH",
+  "The Netherlands": "NL",
   "Turkey": "TR",
   "Uganda": "UG",
   "Ukraine": "UA",
   "United Arab Emirates": "AE",
   "United Kingdom": "GB",
-  "United States": "JM",
+  "United States": "US",
   "Uzbekistan": "UZ",
   "Vietnam": "VN"
 };

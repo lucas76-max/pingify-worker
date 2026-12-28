@@ -9,11 +9,12 @@ It is one file of code (`worker.js`) with no build step and no dependency.
 
 ## Features
 
-- **925 looking glasses** from GÉANT, GCore, Vultr, EDIS Global, Globalping,
-  Hurricane Electric, check-host.net, SEACOM, Webex, Looking.House (442),
-  RackNerd (12), 26 Hyperglass sites (108, e.g. Astound, Superloop, Telstra,
-  Vocus), 45 Hybula sites (HostDzire, OrangeVPS, IpServerOne, NovoServe,
-  servinga, …) and smaller providers.
+- **1425 looking glasses** from GÉANT, GCore, Vultr, EDIS Global, Globalping,
+  Hurricane Electric (78), check-host.net (53), SEACOM, Webex, Looking.House
+  (444), RackNerd (12), Hyperglass (447, e.g. Astound, Superloop, Telstra,
+  Vocus, Jisc), Hybula (147, HostDzire, OrangeVPS, IpServerOne, NovoServe,
+  Shock Hosting, Rackdog, PureVoltage, …), bird-lg (9, EdgeCenter) and smaller
+  providers.
 - **Many servers in one call**: up to 10 at the same time, from one or several
   providers.
 - **Health checks**: a cron job pings the servers every 15 minutes and saves the
@@ -233,8 +234,8 @@ its country centre. Both files are generated data; do not edit `geo.js` by hand.
   per 10 seconds.
 - 10 servers per request.
 - 8 seconds per looking glass. GÉANT, GCore, Hurricane Electric and EDIS get 15
-  seconds, SEACOM 25 seconds, RackNerd 20 seconds and Looking.House and
-  Hyperglass 30 seconds, because those answer slowly.
+  seconds, SEACOM 25 seconds, RackNerd 20 seconds and Looking.House,
+  Hyperglass and bird-lg 30 seconds, because those answer slowly.
 - Globalping and check-host.net get about 20 seconds: they start a test, then
   the Worker polls until the result is ready.
 - EDIS sends one packet per probe, so its average is a single round trip.
@@ -251,7 +252,7 @@ Some providers limit use:
 - **Looking.House** allows about 25 to 30 calls a minute. Calls wait in a queue
   (per Worker instance) and start at least 2.5 seconds apart. Above the limit
   the site answers "Too many requests" with HTTP 200, which counts as a
-  temporary error. Of the 442 Looking.House probes, 235 answered a real ping
+  temporary error. Of the 444 Looking.House probes, 237 answered a real ping
   before they were added; the other 207 come from the Online list of the site
   and are confirmed by the health check.
 - **Hyperglass** sites limit calls at their own pace (HTTP 429). Some sites sit
@@ -276,7 +277,10 @@ Some providers are built from a table, so one line adds one server:
 | `LOOKINGHOUSE_SITES` | Looking.House | A `company\|item` pair from the page URL, e.g. `hosteroid-uk\|185-75-243-29`, with city, country and an IPv6 flag. |
 | `RACKNERD_SITES` | RackNerd | A site name without `.racknerd.com`, e.g. `lg-ams`. |
 | `HYBULA_SITES` | HostDzire, OrangeVPS, IpServerOne, NovoServe, servinga, LiteServer, … | A city, country, provider and URL. These 45 sites run the same hybula software as AS20278, so they use type `hybula`. |
-| `HYPERGLASS_SITES` | Hyperglass sites | Provider, city, country, ASN, API base, location id and ping directive id. The directive id belongs to the site configuration, e.g. `show-ping`, `__hyperglass_juniper_ping__`. |
+| `HYBULA2_SITES` | Shock Hosting, Rackdog, Alpenhost, Pfcloud, PureVoltage, AlexHost, … | Same shape as `HYBULA_SITES`. Newer hybula sites: some need the terms checkbox, and the output arrives a moment after the form POST. |
+| `HYPERGLASS_SITES` | Hyperglass 2.x sites | Provider, city, country, ASN, API base, location id and ping directive id. The directive id belongs to the site configuration, e.g. `show-ping`, `__hyperglass_juniper_ping__`. |
+| `HYPERGLASS1_SITES` | Hyperglass 1.x sites | Provider, city, country, ASN, API base, location id and VRF. Uses `POST /api/query/` with snake_case fields. |
+| `BIRDLG_SITES` | EdgeCenter | Provider, city, country, API base and host name. Uses `GET /ping/<host>/ipv4?q=<ip>`. |
 
 After you add a server, run `node tools/geocode.mjs` to update `geo.js` with
 its coordinates and country code.
