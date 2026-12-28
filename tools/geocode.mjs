@@ -75,6 +75,9 @@ const OVERRIDES = {
   "Sangano|Angola": { lat: -9.55, lon: 13.42, cc: "AO" },
   "Bangalore|India": { lat: 12.97194, lon: 77.59369, cc: "IN" },
   "St. Petersburg|Russia": { lat: 59.93863, lon: 30.31413, cc: "RU" },
+  "Hague|Netherlands": { lat: 52.077, lon: 4.305, cc: "NL" },
+  "Agios Athanasios|Cyprus": { lat: 34.72, lon: 33.05, cc: "CY" },
+  "Lampung Timur|Indonesia": { lat: -4.95, lon: 105.45, cc: "ID" },
 };
 for (const [pair, o] of Object.entries(OVERRIDES)) {
   cities[pair] = [o.lat, o.lon];
